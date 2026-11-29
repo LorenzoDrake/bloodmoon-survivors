@@ -1,0 +1,13 @@
+# игнор сборки и зависимостей
+node_modules/
+dist/
+*.exe
+shots/
+
+# служебное
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+.vscode/
+.idea/

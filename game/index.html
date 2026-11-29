@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bloodmoon Survivors</title>
+<link rel="stylesheet" href="css/style.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/build/three.module.js",
+    "three/addons/": "./vendor/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="app">
+  <canvas id="scene"></canvas>
+
+  <div id="fx-vignette"></div>
+  <div id="fx-blood"></div>
+  <div id="fx-flash"></div>
+
+  <!-- ============ HUD ============ -->
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <div class="portrait">
+        <span class="portrait-lvl" id="hud-level">1</span>
+        <div class="portrait-frame"></div>
+      </div>
+      <div class="bars">
+        <div class="bar bar-hp">
+          <div class="bar-fill" id="hp-fill"></div>
+          <div class="bar-shield" id="shield-fill"></div>
+          <span class="bar-label" id="hp-text">120 / 120</span>
+        </div>
+        <div class="bar bar-xp">
+          <div class="bar-fill" id="xp-fill"></div>
+          <span class="bar-label" id="xp-text">0 / 8</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-center">
+      <div class="timer" id="hud-timer">00:00</div>
+      <div class="hud-sub"><span id="hud-kills">0</span> убито · <span id="hud-wave">волна 1</span></div>
+    </div>
+
+    <div class="hud-right">
+      <div class="dash-pip" id="dash-pip">
+        <span class="dash-key">SHIFT</span>
+        <span class="dash-label">рывок</span>
+        <div class="dash-cool" id="dash-cool"></div>
+      </div>
+    </div>
+
+    <div class="hud-hint">WASD — движение · SHIFT — рывок · I — инвентарь · ESC — пауза · M — звук</div>
+  </div>
+
+  <!-- ============ TITLE ============ -->
+  <div id="screen-title" class="screen">
+    <div class="title-wrap">
+      <div class="title-glow"></div>
+      <h1 class="game-title">BLOODMOON</h1>
+      <h2 class="game-sub">S U R V I V O R S</h2>
+      <p class="title-desc">
+        Кровавая луна взошла над проклятыми землями. Тьма идёт за тобой —
+        убей её, собери реликвии павших и протяни ещё одну минуту.
+      </p>
+      <button class="btn btn-primary" id="btn-start">Войти в ночь</button>
+      <div class="title-keys">
+        <span><b>WASD</b> движение</span>
+        <span><b>SHIFT</b> рывок</span>
+        <span><b>I</b> инвентарь</span>
+        <span><b>ESC</b> пауза</span>
+      </div>
+      <div class="title-foot">Атака происходит сама — выживай и собирай добычу</div>
+    </div>
+  </div>
+
+  <!-- ============ LEVEL UP ============ -->
+  <div id="screen-levelup" class="screen hidden">
+    <div class="levelup-wrap">
+      <div class="levelup-title">УРОВЕНЬ <span id="levelup-num">2</span></div>
+      <div class="levelup-sub">Выбери благословение крови</div>
+      <div class="cards" id="levelup-cards"></div>
+      <div class="levelup-hint">1 · 2 · 3 — выбрать</div>
+    </div>
+  </div>
+
+  <!-- ============ INVENTORY ============ -->
+  <div id="screen-inventory" class="screen hidden">
+    <div class="inv-wrap">
+      <div class="inv-header">
+        <div class="inv-title">СНАРЯЖЕНИЕ</div>
+        <div class="inv-close" id="inv-close">ESC / I</div>
+      </div>
+      <div class="inv-body">
+        <div class="inv-left">
+          <div class="paperdoll" id="paperdoll"></div>
+          <div class="stats" id="stats-panel"></div>
+        </div>
+        <div class="inv-right">
+          <div class="inv-subtitle">Добыча <span id="inv-count">0</span></div>
+          <div class="inv-grid" id="inv-grid"></div>
+          <div class="inv-tip">ЛКМ — надеть · ПКМ — выбросить · Наведи для сравнения</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PAUSE ============ -->
+  <div id="screen-pause" class="screen hidden">
+    <div class="pause-wrap">
+      <div class="pause-title">ПАУЗА</div>
+      <button class="btn" id="btn-resume">Продолжить</button>
+      <button class="btn btn-ghost" id="btn-restart">Начать заново</button>
+      <div class="pause-stats" id="pause-stats"></div>
+    </div>
+  </div>
+
+  <!-- ============ GAME OVER ============ -->
+  <div id="screen-dead" class="screen hidden">
+    <div class="dead-wrap">
+      <div class="dead-title">ТЫ ПАЛ</div>
+      <div class="dead-sub">Кровавая луна забрала ещё одного</div>
+      <div class="dead-stats" id="dead-stats"></div>
+      <button class="btn btn-primary" id="btn-again">Ещё раз</button>
+    </div>
+  </div>
+
+  <div id="tooltip" class="tooltip hidden"></div>
+  <div id="toasts" class="toasts"></div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

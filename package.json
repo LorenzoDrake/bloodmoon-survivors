@@ -1,0 +1,45 @@
+{
+  "name": "bloodmoon-survivors",
+  "version": "1.0.0",
+  "description": "Bloodmoon Survivors - 3D action roguelite on three.js + Electron",
+  "main": "electron/main.js",
+  "author": "LorenzoDrake",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "31.7.7",
+    "electron-builder": "24.13.3"
+  },
+  "build": {
+    "appId": "com.workbuddy.bloodmoon",
+    "productName": "Bloodmoon Survivors",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "game/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "BloodmoonSurvivors.exe",
+      "unpackDirName": "BloodmoonSurvivors"
+    },
+    "compression": "normal"
+  }
+}
