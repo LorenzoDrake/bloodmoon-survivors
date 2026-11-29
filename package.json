@@ -1,6 +1,6 @@
 {
   "name": "bloodmoon-survivors",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Bloodmoon Survivors - 3D action roguelite on three.js + Electron",
   "main": "electron/main.js",
   "author": "LorenzoDrake",
